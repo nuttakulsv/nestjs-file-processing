@@ -1,0 +1,109 @@
+{
+  "name": "nestjs-file-processing",
+  "version": "0.1.0",
+  "description": "Streaming uploads, image variants, spreadsheet imports and background jobs for NestJS.",
+  "keywords": [
+    "nestjs",
+    "upload",
+    "multipart",
+    "busboy",
+    "sharp",
+    "s3",
+    "csv",
+    "xlsx",
+    "import",
+    "tis-620",
+    "thai"
+  ],
+  "author": "nuttakulsv",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nuttakulsv/nestjs-file-processing.git"
+  },
+  "bugs": "https://github.com/nuttakulsv/nestjs-file-processing/issues",
+  "homepage": "https://github.com/nuttakulsv/nestjs-file-processing#readme",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./s3": {
+      "types": "./dist/storage/s3.storage.d.ts",
+      "default": "./dist/storage/s3.storage.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.tsbuildinfo"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "build": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit --incremental false -p tsconfig.json",
+    "lint": "oxlint src/ test/ examples/",
+    "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\" \"examples/**/*.ts\" \"scripts/**/*.mjs\"",
+    "format:check": "prettier --check \"src/**/*.ts\" \"test/**/*.ts\" \"examples/**/*.ts\" \"scripts/**/*.mjs\"",
+    "fixtures": "node scripts/make-fixtures.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:cov": "vitest run --coverage",
+    "example": "npm run build && tsc -p examples/basic/tsconfig.json && node examples/basic/dist/main.js",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@standard-schema/spec": "^1.1.0",
+    "busboy": "^1.6.0",
+    "csv-parse": "^7.0.3",
+    "exceljs": "^4.4.0",
+    "file-type": "^22.1.1",
+    "sharp": "^0.35.5"
+  },
+  "peerDependencies": {
+    "@aws-sdk/client-s3": "^3.700.0",
+    "@aws-sdk/lib-storage": "^3.700.0",
+    "@aws-sdk/s3-request-presigner": "^3.700.0",
+    "@nestjs/common": "^12.0.0",
+    "@nestjs/core": "^12.0.0",
+    "rxjs": "^7.8.0"
+  },
+  "peerDependenciesMeta": {
+    "@aws-sdk/client-s3": {
+      "optional": true
+    },
+    "@aws-sdk/lib-storage": {
+      "optional": true
+    },
+    "@aws-sdk/s3-request-presigner": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@aws-sdk/client-s3": "^3.1145.0",
+    "@aws-sdk/lib-storage": "^3.1145.0",
+    "@aws-sdk/s3-request-presigner": "^3.1145.0",
+    "@nestjs/common": "^12.1.2",
+    "@nestjs/core": "^12.1.2",
+    "@nestjs/platform-express": "^12.1.2",
+    "@nestjs/testing": "^12.1.2",
+    "@types/busboy": "^1.5.4",
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.19.1",
+    "@types/supertest": "^7.2.1",
+    "@vitest/coverage-v8": "^4.1.11",
+    "aws-sdk-client-mock": "^4.1.0",
+    "exif-reader": "^2.0.3",
+    "oxlint": "^1.86.0",
+    "prettier": "^3.9.9",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "supertest": "^7.3.0",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.11",
+    "zod": "^4.6.5"
+  }
+}

@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>nestjs-file-processing example</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f7f7f5;
+        --card: #fff;
+        --text: #1d1d1b;
+        --muted: #6b6b66;
+        --line: #deded8;
+        --accent: #0f766e;
+        --bad: #b42318;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #141413;
+          --card: #1e1e1c;
+          --text: #ececea;
+          --muted: #a3a39d;
+          --line: #34342f;
+          --accent: #2dd4bf;
+          --bad: #f97066;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font: 15px/1.5 system-ui, -apple-system, 'Segoe UI', 'Noto Sans Thai', sans-serif;
+      }
+      main {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 32px 16px 64px;
+      }
+      h1 {
+        font-size: 22px;
+        margin: 0 0 4px;
+      }
+      p.lead {
+        color: var(--muted);
+        margin: 0 0 24px;
+      }
+      section {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 18px;
+        margin-bottom: 16px;
+      }
+      h2 {
+        font-size: 16px;
+        margin: 0 0 2px;
+      }
+      .hint {
+        color: var(--muted);
+        font-size: 13px;
+        margin: 0 0 12px;
+      }
+      code {
+        font: 12.5px ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+      form {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+      input[type='file'] {
+        flex: 1 1 260px;
+        min-width: 0;
+      }
+      button {
+        background: var(--accent);
+        color: #fff;
+        border: 0;
+        border-radius: 6px;
+        padding: 7px 14px;
+        font: inherit;
+        cursor: pointer;
+      }
+      @media (prefers-color-scheme: dark) {
+        button {
+          color: #062925;
+        }
+      }
+      progress {
+        width: 100%;
+        height: 8px;
+        margin-top: 12px;
+        accent-color: var(--accent);
+      }
+      pre {
+        margin: 12px 0 0;
+        padding: 10px;
+        border-radius: 6px;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        overflow: auto;
+        max-height: 260px;
+        font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+      .error {
+        color: var(--bad);
+      }
+      img.thumb {
+        display: block;
+        margin-top: 12px;
+        border-radius: 8px;
+        border: 1px solid var(--line);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>nestjs-file-processing</h1>
+      <p class="lead">ลองอัปโหลดไฟล์กับ example app ผลลัพธ์ที่เห็นคือ JSON ที่ API ตอบกลับมาจริง</p>
+
+      <section>
+        <h2>Avatar</h2>
+        <p class="hint">
+          <code>POST /avatars</code> JPEG/PNG/WebP สูงสุด 5 MB ลบ EXIF/GPS และสร้าง thumbnail ให้
+        </p>
+        <form data-endpoint="/avatars" data-field="file">
+          <input type="file" name="file" accept="image/*" required />
+          <button>Upload</button>
+        </form>
+        <progress max="100" value="0" hidden></progress>
+        <pre hidden></pre>
+      </section>
+
+      <section>
+        <h2>Documents</h2>
+        <p class="hint"><code>POST /documents</code> PDF หรือรูป ได้สูงสุด 5 ไฟล์ ไฟล์ละ 20 MB</p>
+        <form data-endpoint="/documents" data-field="files">
+          <input type="file" name="files" multiple required />
+          <button>Upload</button>
+        </form>
+        <progress max="100" value="0" hidden></progress>
+        <pre hidden></pre>
+      </section>
+
+      <section>
+        <h2>Customer import</h2>
+        <p class="hint">
+          <code>POST /imports/customers</code> CSV (UTF-8 หรือ TIS-620) หรือ XLSX หัวคอลัมน์ ชื่อ,
+          อีเมล, เบอร์โทร, จังหวัด
+        </p>
+        <form data-endpoint="/imports/customers" data-field="file" data-job>
+          <input type="file" name="file" accept=".csv,.xlsx" required />
+          <button>Import</button>
+        </form>
+        <progress max="100" value="0" hidden></progress>
+        <pre hidden></pre>
+      </section>
+    </main>
+
+    <script>
+      for (const form of document.querySelectorAll('form')) {
+        const section = form.closest('section');
+        const bar = section.querySelector('progress');
+        const out = section.querySelector('pre');
+
+        const show = (data, isError) => {
+          out.hidden = false;
+          out.className = isError ? 'error' : '';
+          out.textContent =
+            typeof data === 'string'
+              ? data
+              : JSON.stringify(
+                  data,
+                  (_key, value) =>
+                    typeof value === 'string' && value.length > 72 ? `${value.slice(0, 72)}…` : value,
+                  2,
+                );
+          section.querySelector('img.thumb')?.remove();
+          const thumb = data?.variants?.thumb?.key;
+          if (thumb) {
+            const img = new Image(96, 96);
+            img.className = 'thumb';
+            img.alt = 'thumbnail';
+            img.src = `/files/${thumb}`;
+            out.before(img);
+          }
+        };
+
+        const followJob = (job) => {
+          const events = new EventSource(job.events);
+          events.onmessage = (e) => {
+            const state = JSON.parse(e.data);
+            bar.value = state.progress;
+            show(state, state.status === 'failed');
+            if (state.status === 'completed' || state.status === 'failed') {
+              events.close();
+              if (state.result?.invalid) {
+                out.textContent += `\n\nErrors as CSV: /jobs/${state.id}/errors.csv`;
+              }
+            }
+          };
+          events.onerror = () => events.close();
+        };
+
+        form.addEventListener('submit', (event) => {
+          event.preventDefault();
+          const body = new FormData();
+          for (const file of form.querySelector('input[type=file]').files) {
+            body.append(form.dataset.field, file, file.name);
+          }
+          const xhr = new XMLHttpRequest();
+          xhr.open('POST', form.dataset.endpoint);
+          xhr.responseType = 'json';
+          bar.hidden = false;
+          bar.value = 0;
+          xhr.upload.onprogress = (e) => {
+            if (e.lengthComputable) bar.value = Math.round((e.loaded / e.total) * 100);
+          };
+          xhr.onload = () => {
+            const ok = xhr.status < 300;
+            show(xhr.response ?? xhr.statusText, !ok);
+            if (ok && 'job' in form.dataset) {
+              bar.value = 0;
+              followJob(xhr.response);
+            }
+          };
+          xhr.onerror = () => show('Network error', true);
+          xhr.send(body);
+        });
+      }
+    </script>
+  </body>
+</html>

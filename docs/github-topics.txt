@@ -1,0 +1,24 @@
+Description:
+Streaming file uploads for NestJS: content-based type checks, EXIF/GPS stripping, image variants, S3/MinIO/R2, CSV/XLSX import with Thai encoding detection, background jobs with SSE progress.
+
+Topics:
+nestjs
+nestjs-module
+file-upload
+multipart
+busboy
+streaming
+sharp
+image-processing
+exif
+s3
+minio
+cloudflare-r2
+csv-import
+xlsx
+spreadsheet
+tis-620
+windows-874
+thai
+server-sent-events
+typescript

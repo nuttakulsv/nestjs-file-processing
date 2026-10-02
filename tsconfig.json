@@ -1,0 +1,28 @@
+{
+  "compilerOptions": {
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "resolvePackageJsonExports": true,
+    "esModuleInterop": true,
+    "isolatedModules": true,
+    "declaration": true,
+    "removeComments": true,
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "allowSyntheticDefaultImports": true,
+    "target": "ES2023",
+    "sourceMap": true,
+    "outDir": "./dist",
+    "incremental": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "strictPropertyInitialization": false,
+    "noUncheckedIndexedAccess": true,
+    "types": ["vitest/globals", "node"],
+    "paths": {
+      "nestjs-file-processing": ["./src/index.ts"],
+      "nestjs-file-processing/s3": ["./src/storage/s3.storage.ts"]
+    }
+  },
+  "include": ["src", "test", "examples/basic/src", "vitest.config.ts"]
+}
