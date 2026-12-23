@@ -3,7 +3,6 @@
 [English](README.md) | ภาษาไทย
 
 [![CI](https://github.com/nuttakulsv/nestjs-file-processing/actions/workflows/ci.yml/badge.svg)](https://github.com/nuttakulsv/nestjs-file-processing/actions/workflows/ci.yml)
-[![npm](https://img.shields.io/npm/v/nestjs-file-processing.svg)](https://www.npmjs.com/package/nestjs-file-processing)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![NestJS 12](https://img.shields.io/badge/NestJS-12-e0234e.svg)](https://nestjs.com)
 
@@ -103,7 +102,7 @@ encoding ถูกตรวจเจอเอง หัวคอลัมน์�
 ## ติดตั้ง
 
 ```bash
-npm install nestjs-file-processing
+npm install github:nuttakulsv/nestjs-file-processing
 ```
 
 ถ้าใช้ S3, MinIO หรือ Cloudflare R2 ให้ลง AWS SDK เพิ่ม (เป็น optional peer dependency)
