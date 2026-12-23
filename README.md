@@ -3,7 +3,6 @@
 English | [ภาษาไทย](README.th.md)
 
 [![CI](https://github.com/nuttakulsv/nestjs-file-processing/actions/workflows/ci.yml/badge.svg)](https://github.com/nuttakulsv/nestjs-file-processing/actions/workflows/ci.yml)
-[![npm](https://img.shields.io/npm/v/nestjs-file-processing.svg)](https://www.npmjs.com/package/nestjs-file-processing)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![NestJS 12](https://img.shields.io/badge/NestJS-12-e0234e.svg)](https://nestjs.com)
 
@@ -103,7 +102,7 @@ This module does the boring, correct version once: stream the body, sniff the ty
 ## Install
 
 ```bash
-npm install nestjs-file-processing
+npm install github:nuttakulsv/nestjs-file-processing
 ```
 
 For S3, MinIO or Cloudflare R2, also install the AWS SDK packages (they are optional peer dependencies):

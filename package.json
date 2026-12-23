@@ -53,6 +53,7 @@
     "test:watch": "vitest",
     "test:cov": "vitest run --coverage",
     "example": "npm run build && tsc -p examples/basic/tsconfig.json && node examples/basic/dist/main.js",
+    "prepare": "npm run build",
     "prepublishOnly": "npm run build"
   },
   "dependencies": {
